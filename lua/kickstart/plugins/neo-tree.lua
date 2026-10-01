@@ -20,7 +20,11 @@ require('neo-tree').setup {
     window = {
       mappings = {
         ['\\'] = 'close_window',
+        ['<S-CR>'] = 'expand_all_subnodes',
       },
     },
+  },
+  window = {
+    position = "float",
   },
 }
