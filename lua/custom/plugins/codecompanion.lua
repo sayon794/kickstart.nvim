@@ -10,13 +10,13 @@ require('codecompanion').setup {
     chat = {
       adapter = {
         name = 'opencode',
-        model = 'opencode-go/minimax-m2.7',
+        model = 'opencode-go/minimax-m3.1-flash',
       },
     },
     inline = {
       adapter = {
         name = 'opencode',
-        model = 'opencode-go/minimax-m2.5',
+        model = 'opencode-go/minimax-m3.1-flash',
       },
     },
   },
