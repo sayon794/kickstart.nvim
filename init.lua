@@ -509,25 +509,6 @@ do
   ---@diagnostic disable-next-line: duplicate-set-field
   statusline.section_location = function() return '%2l:%-2v' end
 
-  -- Sessions
-  require('mini.sessions').setup {
-    autoread = true,  -- restore session on startup
-    autowrite = false, -- write session on exit (default: true)
-    file = '.session.vim',
-  }
-
-  -- [[ Session keymaps ]]
-  -- Save: update the active session, or create a local one if none is active yet
-  vim.keymap.set('n', '<leader>ms', function()
-    if vim.v.this_session ~= '' then
-      require('mini.sessions').write(nil, { force = true })
-    else
-      require('mini.sessions').write(require('mini.sessions').config.file)
-    end
-  end, { desc = '[S]ave session' })
-
-  vim.keymap.set('n', '<leader>mr', function() require('mini.sessions').read() end, { desc = '[R]estore session' })
-  vim.keymap.set('n', '<leader>mq', function() require('mini.sessions').delete() end, { desc = '[D]elete session' })
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
 end
